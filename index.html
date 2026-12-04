@@ -153,4 +153,14 @@ function route(){const h=location.hash.slice(1)||'home';document.title='LocalSta
  document.querySelectorAll('nav [data-n]').forEach(a=>a.classList.toggle('on',h===a.dataset.n));
  if(h.startsWith('stack-'))detail(h.slice(6));else({home,stacks,matrix,fit}[h]||home)();window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
-</script></body></html>
+</script>
+ <script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body></html>
