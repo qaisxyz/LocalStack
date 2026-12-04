@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LocalStack: local AI coding stacks and MCP compatibility</title>
+<meta name="description" content="Find a local AI coding stack that fits your hardware: current open-weight coding models, runtimes, agents and MCP tool compatibility.">
+<meta property="og:title" content="LocalStack: local AI coding stacks and MCP compatibility"><meta property="og:type" content="website"><meta name="theme-color" content="#0a0a0a">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#6b7280;--bd:#e5e7eb;--sf:#f7f7f8;--ok:#15803d;--wa:#b45309;--bad:#b91c1c;--net:#111;--ac:#e10600;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0c;--fg:#ececec;--mut:#9ca3af;--bd:#27272a;--sf:#141416;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171;--net:#f5f5f5;--ac:#ff3b30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0c;--fg:#ececec;--mut:#9ca3af;--bd:#27272a;--sf:#141416;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171;--net:#f5f5f5;--ac:#ff3b30;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#0a0a0a;border-bottom:3px solid var(--ac);z-index:5}
+nav{display:flex;align-items:center;gap:20px;height:54px;flex-wrap:wrap}
+nav b{font-size:16px;letter-spacing:-.02em;margin-right:auto}nav a{text-decoration:none;color:#b4b4b4;font-size:14px}nav a:hover,nav a.on{color:#fff}nav b a{color:#fff}nav b a::before{content:"";display:inline-block;width:10px;height:10px;background:var(--ac);margin-right:8px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.035em;margin:56px 0 14px;max-width:16em}
+h2{font-size:20px;letter-spacing:-.02em;margin:44px 0 14px}h3{font-size:15px;margin:0}
+.mut{color:var(--mut)}.sm{font-size:13px}
+input,select,button{font:inherit;color:inherit}
+.in{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.in:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.chip{border:1px solid var(--bd);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;transition:background .15s}
+.chip:hover{background:var(--sf)}.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;text-decoration:none;cursor:pointer;font-size:14px}.btn.o{background:var(--bg);color:var(--fg);border-color:var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.card{display:block;border:1px solid var(--bd);border-radius:8px;padding:16px;text-decoration:none;transition:border-color .15s}.card:hover{border-color:var(--ac)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13px}.card dt{color:var(--mut)}.card dd{margin:0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--bd);border-radius:4px;color:var(--mut);margin-right:4px}
+.note{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--mut);margin-top:20px}
+.lay{display:grid;grid-template-columns:230px 1fr;gap:28px}@media(max-width:760px){.lay{grid-template-columns:1fr}}
+.fl label{display:block;font-size:14px;margin:3px 0}.fl h3{margin:16px 0 4px;font-size:13px;color:var(--mut)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--mut);font-weight:500}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--bg);font-weight:500}
+.st{display:inline-block;border:1px solid var(--bd);border-radius:6px;padding:2px 9px;font-size:12px;background:var(--bg);cursor:pointer}.st:hover{border-color:var(--fg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mut)}.net .dot{background:var(--net)}.ok .dot{background:var(--ok)}.wa .dot{background:var(--wa)}.bad .dot{background:var(--bad)}
+pre{margin:0;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cb{position:relative;margin:8px 0}.cb button{position:absolute;top:8px;right:8px;font-size:12px;padding:2px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);cursor:pointer}
+.panel{border:1px solid var(--fg);border-radius:8px;padding:16px;margin-top:14px}.panel dl{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:4px 12px;margin:10px 0 0}.panel dt{color:var(--mut)}.panel dd{margin:0}
+footer{background:#0a0a0a;border-top:3px solid var(--ac);margin-top:64px;padding:28px 0;color:#9ca3af;font-size:13px}footer a{margin-right:16px;color:#fff}
+.fit{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><nav aria-label="Main"><b><a href="#home">LocalStack</a></b><a href="#stacks" data-n="stacks">Explore stacks</a><a href="#matrix" data-n="matrix">MCP matrix</a><a href="#fit" data-n="fit">Will it fit?</a></nav></div></header>
+<main class="w" id="app"></main>
+<noscript><p class="w">LocalStack needs JavaScript to browse and filter stacks.</p></noscript>
+<footer><div class="w"><a href="#stacks">Explore stacks</a><a href="#matrix">MCP matrix</a><a href="#fit">Will it fit?</a><a href="https://x.com/qaisdotai" target="_blank" rel="noopener">X (@qaisdotai)</a><p>© 2026 LocalStack. Free and independent. Model details come from vendor model pages and the Ollama library; confirm them on the linked page before you download.</p></div></footer>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),A=['Windows','Linux','macOS'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BASE={Ollama:'http://localhost:11434/v1','LM Studio':'http://localhost:1234/v1','llama.cpp':'http://localhost:8080/v1',MLX:'http://localhost:8080/v1'};
+const OL='https://ollama.com/library/',HF='https://huggingface.co/';
+const S=[
+['qwen4','Qwen4 35B-A3B','UD-Q4_K_M','llama.cpp','OpenCode',48,35.2,0,'','unsloth/Qwen4-35B-A3B-GGUF','Newest Qwen mixture-of-experts model: 35B total, 3B active, vision input and a 1M-token native context.','Apache 2.0','1M',HF+'Qwen/Qwen4-35B-A3B'],
+['granite8','Granite 4.2 8B','Ollama default','Ollama','Continue',8,5.3,1,'granite4.2:8b','','The one model here sized for an 8 GB machine.','Apache 2.0','128K',HF+'ibm-granite/granite-4.2-8b'],
+['gemma12','Gemma 4 12B','Ollama default','Ollama','Continue',16,8,1,'gemma4:12b','','Native function calling with room left for context on 16 GB.','Apache 2.0','256K',HF+'google/gemma-4-12b-it'],
+['gptoss20','gpt-oss 20B','MXFP4','Ollama','Aider',16,14,1,'gpt-oss:20b','','OpenAI’s open-weight model with tool calling, built to run within 16 GB.','Apache 2.0','128K',HF+'openai/gpt-oss-20b'],
+['qwen27','Qwen3.8 27B','Q4_K_M','Ollama','OpenCode',24,18,0,'qwen3.8:27b','','Dense 27B model with tool calling and a 262K native context.','Apache 2.0','256K',HF+'Qwen/Qwen3.8-27B'],
+['qwen27','Qwen3.8 27B','Q4_K_M','Ollama','Claude Code',24,18,0,'qwen3.8:27b','','Run Claude Code against a local model through Ollama.','Apache 2.0','256K',HF+'Qwen/Qwen3.8-27B'],
+['glimmer30','Muse Glimmer 30B','Ollama default','Ollama','Continue',24,18,0,'muse-glimmer:30b','','Meta’s dense 30B model with tool calling and image input.','Apache 2.0','128K',HF+'meta-models/Muse-Glimmer-30B'],
+['gemma26','Gemma 4 26B A4B','Ollama default','Ollama','Cline',24,19,0,'gemma4:26b','','Mixture-of-experts model with about 4B active parameters per token.','Apache 2.0','256K',OL+'gemma4'],
+['gemma31','Gemma 4 31B','Ollama default','Ollama','Aider',24,20,0,'gemma4:31b','','Dense 31B model with native function calling.','Apache 2.0','256K',OL+'gemma4'],
+['q3c','Qwen3-Coder 30B-A3B','Q4_K_M','llama.cpp','Cline',24,18.6,0,'','unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF','Coding-focused mixture-of-experts model served directly with llama.cpp.','Apache 2.0','256K',HF+'Qwen/Qwen3-Coder-30B-A3B-Instruct'],
+['lightning','Nemotron 3.5 Lightning 30B-A3B','Q4_K_M','Ollama','OpenCode',32,25,0,'nemotron-3.5-lightning:30b','','Long-context model; NVIDIA’s card lists up to 1M tokens.','OpenMDW 1.1','1M',HF+'nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16'],
+['bolt','Nemotron 3.5 Bolt 74B-A9B','2-bit experts','Ollama','Aider',32,25,0,'nemotron-3.5-bolt:74b-a9b','','Large mixture-of-experts model compressed to fit a 32 GB machine.','OpenMDW 1.1','256K',HF+'nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB'],
+['gptoss120','gpt-oss 120B','MXFP4','Ollama','Claude Code',96,65,0,'gpt-oss:120b','','Fits a single 80 GB GPU; plan on 96 GB or more of unified memory.','Apache 2.0','128K',HF+'openai/gpt-oss-120b'],
+['super','Nemotron 3.5 Super-VL 120B-A12B','Q4_K_M','Ollama','Cline',128,90,0,'nemotron-3.5-super:120b','','Vision-language model with a 1M-token window and an 80 GB Apple silicon build.','OpenMDW 1.1','1M',HF+'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16'],
+['flash','Qwen3.8 Flash-Next 125B-A6B','Q4_K_M','Ollama','OpenCode',128,120,0,'qwen3.8-flash-next:125b-a6b-q4_K_M','','Only 6B parameters active per token; needs most of a 128 GB machine.','Qwen Community 1.0','256K',HF+'Qwen/Qwen3.8-Flash-Next'],
+['qwenc7','Qwen2.5-Coder 7B','Q4_K_M','Ollama','Continue',8,4.7,1,'qwen2.5-coder:7b','','Widely used small coder for chat and edits on 8 GB GPUs.','Apache 2.0','128K',OL+'qwen2.5-coder'],
+['qwenc14','Qwen2.5-Coder 14B','Q4_K_M','Ollama','Cline',12,9,1,'qwen2.5-coder:14b','','Popular 12 GB option for everyday repository work.','Apache 2.0','128K',OL+'qwen2.5-coder'],
+['qwenc32','Qwen2.5-Coder 32B','Q4_K_M','Ollama','Aider',24,20,0,'qwen2.5-coder:32b','','Dense 32B coder that fits a 24 GB GPU.','Apache 2.0','128K',OL+'qwen2.5-coder'],
+['devstral','Devstral 24B','Ollama default','Ollama','OpenCode',16,14,0,'devstral:24b','','Mistral’s agent-oriented coding model for terminal-driven work.','Apache 2.0','128K',OL+'devstral'],
+['codestral','Codestral 22B','Ollama default','Ollama','Continue',16,13,0,'codestral:22b','','Fast code completion model. Its license limits commercial use.','Mistral Non-Production','32K',OL+'codestral']
+].map(([id,m,q,r,a,v,w,beg,t,h,d,lic,ctx,c])=>({id:`${id}-${r.toLowerCase().replace(/\W/g,'')}-${a.toLowerCase().replace(/\W/g,'')}`,n:`${m} + ${r} + ${a}`,m,q,r,a,v,w,os:A,beg,t,h,d,lic,ctx,c}));
+const SRC='https://github.com/modelcontextprotocol/servers';
+const T=[['Filesystem','File management',0,SRC],['Git','Git and development',0,SRC],['GitHub','Git and development',1,'https://github.com/github/github-mcp-server'],['SQLite','Databases',0,SRC],['PostgreSQL','Databases',0,SRC],['Memory','Memory',0,SRC],['Fetch','Web',1,SRC],['Browser automation','Browser automation',0,'https://github.com/microsoft/playwright-mcp'],['Web search','Web search',1,SRC]].map(([n,c,net,u])=>({n,c,net,u}));
+const BANDS=['7B–8B','14B','20B–24B','30B–32B','70B+'];
+const F={q:'',vram:0,r:new Set(),a:new Set(),beg:0,sort:'vram'};
+const go=h=>{location.hash=h};
+const card=s=>`<a class="card" href="#stack-${s.id}"><h3>${esc(s.n)}</h3><p class="sm mut" style="margin:4px 0 0">${esc(s.d)}</p><dl><dt>Model</dt><dd>${esc(s.m)} · ${esc(s.q)}</dd><dt>Runtime</dt><dd>${s.r}</dd><dt>Agent</dt><dd>${s.a}</dd><dt>VRAM</dt><dd>${s.v} GB recommended</dd><dt>OS</dt><dd>${s.os.join(' / ')}</dd></dl><p style="margin:10px 0 0"><span class="tag">${s.lic}</span><span class="tag">${s.ctx} context</span><span class="tag">Offline after download</span></p></a>`;
+const code=c=>`<div class="cb"><pre><code>${esc(c)}</code></pre><button data-act="copy">Copy</button></div>`;
+function setup(s){
+ const q4=s.id.startsWith('qwen4'),u=q4?'http://localhost:9931/v1':BASE[s.r],id=s.t||s.h+(q4?':'+s.q:''),o=[];
+ if(s.r==='Ollama')o.push(['Install Ollama from ollama.com and start the server with a 64K context. Agents need it, and the default is 4K on GPUs under 24 GiB.','OLLAMA_CONTEXT_LENGTH=64000 ollama serve'],['In a second terminal, download the model.',`ollama pull ${s.t}`]);
+ else if(s.r==='llama.cpp')o.push([q4?'Install llama.cpp (macOS or Linux: curl -LsSf https://llama.app/install.sh | sh; Windows: winget install llama.cpp), then serve the model.':'Install llama.cpp, then serve the model. Raise -c only if your memory allows.',q4?`llama serve -hf ${s.h}:${s.q}`:`llama-server -hf ${s.h}:${s.q} --port 8080 -c 16384`]);
+ else if(s.r==='MLX')o.push(['Install mlx-lm and serve the model (Apple Silicon only).',`pip install mlx-lm\nmlx_lm.server --model ${s.h} --port 8080`]);
+ else o.push(['In LM Studio, search for the model below, download the Q4_K_M file, then start the local server.',`Model: ${s.h}\nlms server start`]);
+ if(s.a==='Continue')o.push(['Add the model to Continue’s config.yaml.',`models:\n  - name: Local coder\n    provider: ${s.r==='Ollama'?'ollama':'openai'}\n    model: ${id}\n    apiBase: ${s.r==='Ollama'?'http://localhost:11434':u}`]);
+ if(s.a==='Aider')o.push(['Start Aider against the local server.',s.r==='Ollama'?`export OLLAMA_API_BASE=http://127.0.0.1:11434\naider --model ollama_chat/${s.t}`:`export OPENAI_API_BASE=${u}\nexport OPENAI_API_KEY=local\naider --model openai/${id}`]);
+ if(s.a==='Cline')o.push(['In Cline’s settings choose the “'+(s.r==='Ollama'?'Ollama':'OpenAI Compatible')+'” provider.',`Base URL: ${s.r==='Ollama'?'http://localhost:11434':u}\nModel ID: ${id}`]);
+ if(s.a==='OpenCode')o.push(['Add a provider to opencode.json.',JSON.stringify({$schema:'https://opencode.ai/config.json',provider:{local:{npm:'@ai-sdk/openai-compatible',name:'Local',options:{baseURL:u},models:{[id]:{name:id}}}}},null,2)]);
+ if(s.a==='Claude Code')o.push(['Launch Claude Code against the local model.',`ollama launch claude --model ${s.t}`]);
+ return o;}
+function home(){
+ app.innerHTML=`<h1>Find a local AI coding stack that actually works.</h1><p class="mut" style="max-width:36em">Discover combinations of local coding models, runtimes, agents and MCP tools, matched to your hardware.</p>
+ <input class="in" id="hq" placeholder="Search models, runtimes, agents, MCP servers…" aria-label="Search" style="max-width:560px;margin-top:20px">
+ <div class="row">${[8,12,16,24,48].map(n=>`<button class="chip" data-act="vram" data-v="${n}">Up to ${n} GB</button>`).join('')}</div>
+ <div class="row" style="margin-top:20px"><a class="btn" href="#stacks">Explore coding stacks</a><a class="btn o" href="#matrix">Explore MCP matrix</a></div>
+ 
+ <h2>Popular local coding stacks</h2><p class="sm mut" style="margin-top:-6px">Compiled from vendor model pages and the Ollama library in late 2026. Confirm details on the linked page before you download.</p><div class="grid">${[0,3,4].map(i=>card(S[i])).join('')}</div>
+ <h2>Will your local model work with these tools?</h2>${mtx(T.slice(0,4))}<div class="row"><a class="btn o" href="#matrix">Explore full MCP matrix</a></div>
+ <h2>How it works</h2><div class="grid"><div class="card"><h3>1. Choose your hardware</h3><p class="sm mut">Pick your VRAM or unified memory.</p></div><div class="card"><h3>2. Find a compatible stack</h3><p class="sm mut">Filter by runtime and agent.</p></div><div class="card"><h3>3. Connect MCP tools</h3><p class="sm mut">See which tools need internet or lack test data.</p></div></div>`;
+ $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){F.q=e.target.value;go('stacks')}});}
+function stacks(){
+ const chips=(k,vals)=>vals.map(v=>`<label><input type="checkbox" data-k="${k}" value="${v}" ${F[k].has(v)?'checked':''}> ${v}</label>`).join('');
+ app.innerHTML=`<h1 style="font-size:32px;margin-top:40px">Coding stacks</h1><div class="lay"><details class="fl" ${innerWidth>760?'open':''}><summary class="mut sm" style="cursor:pointer">Filters</summary>
+ <h3>Fits within</h3><select class="in" id="fv"><option value="0">Any VRAM</option>${[8,12,16,24,32,48,96,128].map(n=>`<option value="${n}" ${F.vram==n?'selected':''}>${n} GB</option>`).join('')}</select>
+ <h3>Runtime</h3>${chips('r',['Ollama','llama.cpp'])}<h3>Coding agent</h3>${chips('a',['Continue','Cline','Aider','OpenCode','Claude Code'])}
+ <h3>Other</h3><label><input type="checkbox" id="fb" ${F.beg?'checked':''}> Beginner friendly</label><div class="row"><button class="chip" data-act="clear">Clear all filters</button></div></details>
+ <div><input class="in" id="fq" placeholder="Search model, runtime, agent, quantization…" value="${esc(F.q)}" aria-label="Search stacks"><div class="row" style="justify-content:space-between;align-items:center"><span class="sm mut" id="cnt"></span><select id="fs" class="in" style="width:auto" aria-label="Sort"><option value="vram">Lowest VRAM requirement</option><option value="name">Name</option></select></div><div class="grid" id="res" style="margin-top:12px"></div></div></div>`;
+ const u=()=>{const q=F.q.toLowerCase();let l=S.filter(s=>(!F.vram||s.v<=F.vram)&&(!F.r.size||F.r.has(s.r))&&(!F.a.size||F.a.has(s.a))&&(!F.beg||s.beg)&&(!q||[s.n,s.m,s.q,s.r,s.a,s.v+' gb'].join(' ').toLowerCase().includes(q)));
+ l.sort((a,b)=>F.sort==='name'?a.n.localeCompare(b.n):a.v-b.v);$('#cnt').textContent=l.length+' stack'+(l.length==1?'':'s');
+ $('#res').innerHTML=l.length?l.map(card).join(''):'<p class="mut">No stacks match these filters. Clear a filter to see more.</p>';};
+ $('#fs').value=F.sort;u();
+ $('#fq').oninput=e=>{F.q=e.target.value;u()};$('#fv').onchange=e=>{F.vram=+e.target.value;u()};$('#fb').onchange=e=>{F.beg=+e.target.checked;u()};$('#fs').onchange=e=>{F.sort=e.target.value;u()};
+ app.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{c.checked?F[c.dataset.k].add(c.value):F[c.dataset.k].delete(c.value);u()});}
+function detail(id){
+ const s=S.find(x=>x.id===id);if(!s){app.innerHTML='<h1>Stack not found</h1><a class="btn" href="#stacks">Back to stacks</a>';return}
+ document.title=s.n+' | LocalStack';
+ app.innerHTML=`<p style="margin-top:32px"><a class="mut sm" href="#stacks">← All stacks</a></p><h1 style="font-size:32px;margin-top:8px">${esc(s.n)}</h1><p class="mut">${esc(s.d)}</p><p><span class="tag">${s.lic}</span><span class="tag">${s.ctx} context</span><span class="tag">Not yet tested with MCP</span></p>
+ <h2>Overview</h2><div class="tw"><table><tbody>${[['Model',s.m],['License',s.lic],['Context window',s.ctx],['Quantization',s.q],['Runtime',s.r],['Coding agent',s.a],['Operating system',s.os.join(' / ')],['Offline','After the model is downloaded']].map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+ <p class="sm" style="margin-top:10px"><a href="${s.c}" target="_blank" rel="noopener">Model page</a>${s.t?` · <a href="${OL}${s.t.split(':')[0]}" target="_blank" rel="noopener">Ollama library</a>`:''}</p><h2>Hardware requirements</h2><div class="tw"><table><tbody><tr><td>Approx. model weights</td><td>~${s.w} GB (file size, not runtime use)</td></tr><tr><td>Recommended VRAM</td><td>${s.v} GB${s.os.length==1?' unified memory':''}</td></tr></tbody></table></div><p class="sm mut">Runtime memory also depends on context length, KV cache, GPU architecture and other open applications. Parameter count alone never guarantees a fit.</p>
+ <h2>Setup</h2>${setup(s).map((x,i)=>`<p style="margin:14px 0 0"><b>Step ${i+1}.</b> ${x[0]}</p>${code(x[1])}`).join('')}<p class="sm mut">Commands follow each project’s documented usage; confirm against official docs for your version.</p>
+ <h2>MCP compatibility</h2><p class="sm mut">No verified MCP tests are published for this stack yet. The <a href="#matrix">MCP matrix</a> shows which tools need internet access with any local model.</p>
+ 
+ <h2>Related stacks</h2><div class="grid">${S.filter(x=>x!==s&&(x.r===s.r||x.a===s.a||x.m===s.m)).slice(0,3).map(card).join('')}</div>`;}
+function mtx(tl){return `<div class="tw"><table><thead><tr><th>MCP tool</th>${BANDS.map(b=>`<th>${b}</th>`).join('')}</tr></thead><tbody>${tl.map(t=>`<tr><td>${t.n}</td>${BANDS.map(b=>`<td><button class="st ${t.net?'net':''}" data-act="cell" data-t="${t.n}" data-b="${b}"><span class="dot" style="background:${t.net?'var(--net)':'var(--mut)'}"></span>${t.net?'Needs internet':'Untested'}</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function matrix(){
+ app.innerHTML=`<h1 style="font-size:32px;margin-top:40px">Local AI model × MCP compatibility</h1><p class="mut">Which tools work with which local models. Missing data is shown as untested, never as a pass or a fail.</p>
+ <div class="row"><input class="in" id="mq" placeholder="Search tools…" aria-label="Search tools" style="max-width:280px"><label class="chip"><input type="checkbox" id="mo"> Offline-capable only</label><button class="chip" data-act="mreset">Reset filters</button></div>
+ <p class="sm mut"><span class="dot" style="background:var(--ok)"></span>Works <span class="dot" style="background:var(--wa);margin-left:10px"></span>Flaky <span class="dot" style="background:var(--bad);margin-left:10px"></span>Too weak <span class="dot" style="background:var(--net);margin-left:10px"></span>Needs internet <span class="dot" style="margin-left:10px"></span>Untested. Verified results appear here as tests are published.</p><div id="mt"></div><div id="mp"></div>`;
+ const u=()=>{const q=$('#mq').value.toLowerCase(),o=$('#mo').checked;const l=T.filter(t=>t.n.toLowerCase().includes(q)&&(!o||!t.net));$('#mt').innerHTML=l.length?mtx(l):'<p class="mut">No tools match. Reset the filters.</p>'};
+ $('#mq').oninput=u;$('#mo').onchange=u;u();}
+function fit(){
+ app.innerHTML=`<h1 style="font-size:32px;margin-top:40px">Will it fit?</h1><p class="mut">Choose your available VRAM or unified memory to see which seed stacks are likely to fit.</p>
+ <div class="row"><select id="gv" class="in" style="width:auto" aria-label="GPU vendor"><option>NVIDIA</option><option>AMD</option><option>Intel</option><option>Apple Silicon</option><option>Other</option></select><select id="gm" class="in" style="width:auto" aria-label="Memory">${[8,12,16,24,32,48,64,96,128].map(n=>`<option value="${n}" ${n==16?'selected':''}>${n} GB${n==128?'+':''}</option>`).join('')}</select></div><div id="fr" style="margin-top:16px"></div>
+ <div class="note">Estimates compare memory with the approximate weight size. Actual use varies with context length, runtime, GPU architecture and concurrent apps.</div>`;
+ const u=()=>{const m=+$('#gm').value,ap=$('#gv').value==='Apple Silicon';const l=S.filter(s=>ap||s.r!=='MLX').map(s=>({s,k:m>=s.v?['ok','Likely to fit']:m>=s.w*1.2?['wa','May fit with limitations']:['bad','Unlikely to fit']}));
+ $('#fr').innerHTML=l.map(({s,k})=>`<div class="fit"><div><a href="#stack-${s.id}"><b>${esc(s.n)}</b></a><div class="sm mut">${s.q} · ~${s.w} GB weights · ${s.v} GB recommended</div></div><span class="st ${k[0]}" style="cursor:default;height:fit-content"><span class="dot"></span>${k[1]}</span></div>`).join('')};
+ $('#gm').onchange=u;$('#gv').onchange=u;u();}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const d=t.dataset;
+ if(d.act==='vram'){F.vram=+d.v;go('stacks')}
+ if(d.act==='rt'){F.r=new Set([d.v]);go('stacks')}
+ if(d.act==='clear'){F.q='';F.vram=0;F.r.clear();F.a.clear();F.beg=0;stacks()}
+ if(d.act==='mreset')matrix();
+ if(d.act==='copy'){const x=t.parentElement.querySelector('code').textContent;const ok=()=>{t.textContent='Copied';setTimeout(()=>t.textContent='Copy',1500)};
+  (navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(ok).catch(()=>{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){t.textContent='Select and copy manually'}a.remove()})}
+ if(d.act==='cell'){const tl=T.find(x=>x.n===d.t);const r=[['Status',tl.net?'Needs internet':'Untested'],['Explanation',tl.net?'This server calls an external service, so it needs internet access with any local model.':'No test has been submitted for this model size and tool. Untested is not a pass or a fail.'],['Model band',d.b],['Tested model, runtime, agent','None recorded'],['Server version','None recorded'],['Date tested','None recorded']];
+  $('#mp').innerHTML=`<div class="panel"><h3>${tl.n} × ${d.b}</h3><dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}<dt>Source</dt><dd><a href="${tl.u}" target="_blank" rel="noopener">Official repository</a></dd></dl></div>`;$('#mp').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+function route(){const h=location.hash.slice(1)||'home';document.title='LocalStack: local AI coding stacks and MCP compatibility';
+ document.querySelectorAll('nav [data-n]').forEach(a=>a.classList.toggle('on',h===a.dataset.n));
+ if(h.startsWith('stack-'))detail(h.slice(6));else({home,stacks,matrix,fit}[h]||home)();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
